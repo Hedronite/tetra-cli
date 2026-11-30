@@ -117,7 +117,7 @@ fn write_pack(out: &str, json: bool, quiet: bool) -> Result<(), CliError> {
             written.contract_set,
             hedron_ncl::pack::FILES.len()
         );
-        let line2 = format!("import with: facet ncl <verb> <world.ncl> --import-path {out}");
+        let line2 = format!("import with: tetractl check|eval <world.ncl> --import-path {out}");
         ncl::emit_ok_human(&format!("{line1}\n{line2}"))
     }
 }

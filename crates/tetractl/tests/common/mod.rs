@@ -90,7 +90,25 @@ pub fn normalize(bytes: &[u8], root: &Path) -> Vec<u8> {
     if let Ok(canon) = root.canonicalize() {
         s = s.replace(&canon.display().to_string(), "<W>");
     }
-    replace_closures(&s).into_bytes()
+    replace_closures(&replace_import_hint(&s)).into_bytes()
+}
+
+/// The `pack` import hint is Tetra's own instruction text, and it moved from the
+/// removed `facet ncl` verb to `tetractl` (Facet 0.10.0 drops that verb). Parity
+/// pins hash, exit and JSON against the oracle; `pack_hint` pins the hint text.
+pub fn replace_import_hint(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for (index, line) in s.split('\n').enumerate() {
+        if index > 0 {
+            out.push('\n');
+        }
+        if line.starts_with("import with: ") {
+            out.push_str("import with: <HINT>");
+        } else {
+            out.push_str(line);
+        }
+    }
+    out
 }
 
 pub fn replace_closures(s: &str) -> String {

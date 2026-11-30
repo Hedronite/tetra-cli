@@ -21,7 +21,7 @@ pub const FACET_BIN_ENV: &str = "FACET_BIN";
 /// Tetra session id; forwarded to [`FACET_SESSION_ENV`] when that is unset.
 pub const TETRA_SESSION_ENV: &str = "TETRA_SESSION";
 
-/// Facet Lattice session id consumed by `facet ncl *`.
+/// Facet Lattice session id consumed by `facet session` and `facet apply --frozen`.
 pub const FACET_SESSION_ENV: &str = "FACET_SESSION";
 
 /// Resolve which Facet binary to exec.

@@ -23,7 +23,7 @@ not derived from the overlay at runtime.
 
 - Put tokens, kubeconfig, or vault tokens in `.ncl`.
 - Add a second `nickel-lang-core` or `rusqlite` to this repo's lockfile.
-- Reimplement `facet ncl apply` / Hedron `put` / h3s admission.
+- Reimplement Facet `apply --frozen` / Hedron `put` / h3s admission.
 - Merge Lattice, the vault, and h3s Storage into one file.
 - Invent a query language. Ask Lattice, HQL, or kubectl through tetractl.
 - Call `facet mcp`, `hedron hql`, and `kubectl` in a loop and call that a platform session. Start `tetractl session` first.
